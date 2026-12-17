@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { History, LogOut, PhoneCall, Users } from 'lucide-react';
+import { CallOverlays } from '@/components/call/CallOverlays';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { useAuth } from '@/context/AuthContext';
@@ -86,7 +87,10 @@ export default function ProtectedLayout({
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-6">
-        <CallProvider>{children}</CallProvider>
+        <CallProvider>
+          <CallOverlays />
+          {children}
+        </CallProvider>
       </main>
     </div>
   );

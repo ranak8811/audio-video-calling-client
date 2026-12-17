@@ -13,7 +13,7 @@ import { CallType, PresenceUpdatePayload, User } from '@/types';
 
 export default function DashboardPage(): React.ReactElement {
   const { authFetch } = useAuth();
-  const { socket, isSocketConnected } = useCall();
+  const { socket, isSocketConnected, callState, initiateCall } = useCall();
 
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebounce(search, 300);
@@ -21,7 +21,6 @@ export default function DashboardPage(): React.ReactElement {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [callNotice, setCallNotice] = useState<string | null>(null);
 
   const fetchUsers = useCallback(async () => {
     setLoading(true);
@@ -59,7 +58,7 @@ export default function DashboardPage(): React.ReactElement {
   }, [socket]);
 
   const handleCall = (targetUser: User, callType: CallType): void => {
-    setCallNotice(`Call initiation (${callType}) to ${targetUser.name} will connect in STORY-013.`);
+    void initiateCall(targetUser, callType);
   };
 
   return (
@@ -88,12 +87,6 @@ export default function DashboardPage(): React.ReactElement {
         />
       </div>
 
-      {callNotice && (
-        <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm text-blue-800">
-          {callNotice}
-        </div>
-      )}
-
       {error && (
         <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
@@ -105,7 +98,7 @@ export default function DashboardPage(): React.ReactElement {
           <Spinner label="Loading contacts..." />
         </div>
       ) : (
-        <UserList users={users} onCall={handleCall} />
+        <UserList users={users} onCall={handleCall} isBusy={callState !== 'IDLE'} />
       )}
     </div>
   );
