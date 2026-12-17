@@ -2,10 +2,9 @@
 
 import React from 'react';
 import { X } from 'lucide-react';
+import { ActiveCallView } from '@/components/call/ActiveCallView';
 import { IncomingCallModal } from '@/components/call/IncomingCallModal';
 import { OutgoingCallModal } from '@/components/call/OutgoingCallModal';
-import { Button } from '@/components/ui/Button';
-import { Modal } from '@/components/ui/Modal';
 import { useCall } from '@/context/CallContext';
 
 export function CallOverlays(): React.ReactElement {
@@ -58,17 +57,12 @@ export function CallOverlays(): React.ReactElement {
       )}
 
       {activeCall && callState === 'ACCEPTED' && (
-        <Modal isOpen title="Call Connected">
-          <div className="space-y-4 text-center">
-            <p className="text-sm text-slate-600">
-              Connected with <span className="font-semibold text-slate-900">{activeCall.peerName}</span>.
-              Agora media view will mount here in STORY-014.
-            </p>
-            <Button variant="danger" onClick={() => void endCall()} className="w-full">
-              End Call
-            </Button>
-          </div>
-        </Modal>
+        <ActiveCallView
+          callId={activeCall.callId}
+          peerName={activeCall.peerName}
+          callType={activeCall.callType}
+          onEndCall={endCall}
+        />
       )}
     </>
   );
