@@ -7,6 +7,7 @@ import { History, LogOut, PhoneCall, Users } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { useAuth } from '@/context/AuthContext';
+import { CallProvider } from '@/context/CallContext';
 
 export default function ProtectedLayout({
   children,
@@ -84,7 +85,9 @@ export default function ProtectedLayout({
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+      <main className="mx-auto max-w-5xl px-4 py-6">
+        <CallProvider>{children}</CallProvider>
+      </main>
     </div>
   );
 }
