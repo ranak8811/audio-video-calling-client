@@ -1,29 +1,23 @@
-import React from 'react';
-import Link from 'next/link';
+'use client';
+
+import React, { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { Spinner } from '@/components/ui/Spinner';
+import { useAuth } from '@/context/AuthContext';
 
 export default function HomePage(): React.ReactElement {
+  const { user, isLoading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoading) {
+      router.replace(user ? '/dashboard' : '/login');
+    }
+  }, [isLoading, user, router]);
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-        Audio &amp; Video Calling Platform
-      </h1>
-      <p className="mt-2 max-w-md text-sm text-slate-600">
-        Real-time 1-to-1 audio and video communication powered by Socket.IO and Agora RTC.
-      </p>
-      <div className="mt-6 flex gap-3">
-        <Link
-          href="/login"
-          className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-        >
-          Sign In
-        </Link>
-        <Link
-          href="/register"
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-        >
-          Create Account
-        </Link>
-      </div>
+    <main className="flex min-h-screen items-center justify-center">
+      <Spinner label="Redirecting..." />
     </main>
   );
 }
